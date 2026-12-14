@@ -204,6 +204,51 @@ const NOVEMBER_DIARY = [
   }
 ];
 ARCHIVE.posts.push(...NOVEMBER_DIARY);
+ARCHIVE.posts.push(...[
+  {
+    "id": 2285,
+    "slug": "diario-2026-12-13",
+    "title": "Mappe offline e assistenti: due settimane con il cofano aperto",
+    "excerpt": "Dal pilota cartografico del Veneto alle prime verifiche sugli assistenti: cosa è entrato nel codice e cosa resta da collaudare.",
+    "content": "*Riepilogo retrospettivo del lavoro dal 28 novembre al 13 dicembre. Le integrazioni nel codice non sono un annuncio di disponibilità nell’app.*\n\n## Le mappe anche senza rete\n\nAbbiamo scelto il Veneto come pilota per la cartografia vettoriale locale. Non bastava vedere una bella mappa con il Wi-Fi acceso: dovevamo poter importare un pacchetto, interromperne il download, riprenderlo e verificare che il file arrivasse integro. Il catalogo e la gestione locale dei pacchetti sono entrati nel codice a dicembre. Il pilota serve proprio a questo: capire cosa regge prima di allargarsi all’Europa.\n\nFonti: [pilota Veneto](https://github.com/Andreamasteri/Bikerlink/pull/548), [catalogo e salvataggio locale](https://github.com/Andreamasteri/Bikerlink/pull/552).\n\n## Una spia accesa non è un collaudo\n\nPer Ares abbiamo aggiunto al backend una diagnostica di sola lettura. Per Nadir abbiamo integrato una prima chat nell’app: è distinta dalla generazione musicale. Il punto in comune è che vedere un comando sul pannello non dimostra che la richiesta arrivi al servizio giusto e che torni una risposta. Quel viaggio va collaudato per intero.\n\nFonti: [diagnostica Ares](https://github.com/Andreamasteri/Bikerlink/pull/579), [prima chat Nadir](https://github.com/Andreamasteri/Bikerlink/pull/583).",
+    "cover_image_url": "",
+    "category": "diario",
+    "author_id": 1,
+    "like_count": 0,
+    "featured": 0,
+    "tags": [
+      "diario",
+      "mappe offline",
+      "ai"
+    ],
+    "published_at": "2026-12-13T20:00:00Z",
+    "reading_minutes": 2,
+    "retrospettivo": true,
+    "evidence_commits": 4
+  },
+  {
+    "id": 2286,
+    "slug": "diario-2026-12-14",
+    "title": "Il cucciolo doveva andare a scuola. Abbiamo scoperto che bisognava sistemare la scuola.",
+    "excerpt": "Una lezione di routing da Mestre a Verona ha messo in luce dove Horus e gli altri assistenti aspettavano più del necessario.",
+    "content": "*Cronache di sviluppo BikerLink: quando una semplice lezione di geografia diventa una revisione dell'intelligenza artificiale.*\n\nDovevamo fare due chiacchiere con Horus, insegnargli qualche itinerario e regolare quattro parametri.\n\nHorus è la nostra intelligenza artificiale specializzata nella pianificazione dei percorsi motociclistici. È ancora un cucciolo: conosce parecchie cose, ma deve imparare a utilizzarle nel modo giusto.\n\nSiamo partiti da una domanda semplicissima:\n\n«Horus, portami da Mestre a Verona.»\n\nPeccato che abbia confuso l'Autostrada Serenissima con l'Autostrada del Sole, sbagliato direzione e deciso che Padova fosse una tappa obbligatoria.\n\nCominciamo bene.\n\n## Una lezione tira l'altra\n\nAbbiamo iniziato a correggerlo, spiegandogli come distinguere una tappa vera e propria da un semplice riferimento geografico, quando utilizzare GraphHopper, quando preferire Valhalla e quando interrogare entrambi.\n\nPoi abbiamo cercato di registrare gli insegnamenti nella sua memoria personale.\n\nEd è lì che abbiamo iniziato a scoperchiare il vaso di Pandora.\n\n- La memoria personale degli agenti non era inizializzata.\n- Le risposte venivano accumulate anziché trasmesse progressivamente.\n- Un'interfaccia controllava la disponibilità delle risposte ogni quattro secondi.\n- Anche il backend di BikerLink attendeva il completamento della generazione.\n\nInsomma, dovevamo educare Horus e ci siamo ritrovati a dover migliorare l'intera scuola.\n\n## Il lato positivo\n\nLa memoria personale degli agenti è stata inizializzata.\n\nAbbiamo inoltre individuato interventi che potrebbero ridurre sensibilmente il tempo di attesa delle risposte di Bowie e degli altri assistenti.\n\nE tutto questo senza cambiare modello, acquistare hardware più potente o aumentare necessariamente i costi di elaborazione.\n\nA volte, per rendere un'intelligenza artificiale più veloce, basta smettere di farla aspettare.\n\n## Perché lo facciamo?\n\nPerché non vogliamo un assistente che inventi itinerari apparentemente credibili.\n\nVogliamo un compagno di viaggio capace di consultare le mappe, verificare le strade, comprendere le preferenze del motociclista e proporre percorsi sensati.\n\nUn'intelligenza artificiale che sappia anche riconoscere quando non conosce la risposta.\n\nNel frattempo, Horus continuerà le sue lezioni. Con pazienza, esercizi sempre più difficili e qualche inevitabile errore.\n\nDopotutto, è ancora un cucciolo.\n\n**E noi, a quanto pare, siamo diventati anche professori, presidi e manutentori della scuola.**\n\nBenvenuti nel dietro le quinte di BikerLink.",
+    "cover_image_url": "",
+    "category": "diario",
+    "author_id": 1,
+    "like_count": 0,
+    "featured": 0,
+    "tags": [
+      "diario",
+      "horus",
+      "routing",
+      "ai"
+    ],
+    "published_at": "2026-12-14T20:36:09Z",
+    "reading_minutes": 3,
+    "retrospettivo": false,
+    "evidence_commits": 0
+  }
+]);
 const POSTS = ARCHIVE.posts.filter(p=>p.status!=="draft").sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
 const DIARY_COUNT = POSTS.filter(p=>p.category==="diario").length;
 const AUTHORS = new Map(ARCHIVE.authors.map(a=>[a.id,a]));
